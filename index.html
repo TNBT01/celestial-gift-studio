@@ -1,13 +1,25 @@
+
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#080b1b">
+
   <title>A Little Universe for You</title>
+
   <link rel="stylesheet" href="css/styles.css">
+
+  <!-- Cloudflare Turnstile -->
+  <script
+    src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+    async
+    defer>
+  </script>
 </head>
+
 <body>
+
   <canvas id="scene" aria-hidden="true"></canvas>
   <div class="vignette" aria-hidden="true"></div>
 
@@ -17,50 +29,221 @@
   </header>
 
   <main>
-    <section class="intro-panel" id="introPanel" aria-labelledby="introTitle">
-      <p class="eyebrow">A small world, made for someone special</p>
-      <h1 id="introTitle">Somewhere among<br>the stars<span class="title-dot">.</span></h1>
-      <p class="intro-copy">Add a song and a message. Then let the universe tell the story.</p>
 
+    <!-- CREATOR PANEL -->
+    <section
+      class="intro-panel"
+      id="introPanel"
+      aria-labelledby="introTitle">
+
+      <p class="eyebrow">
+        A small world, made for someone special
+      </p>
+
+      <h1 id="introTitle">
+        Somewhere among<br>
+        the stars<span class="title-dot">.</span>
+      </h1>
+
+      <p class="intro-copy">
+        Add a song and a message. Then let the universe tell the story.
+      </p>
+
+      <!-- SONG -->
       <div class="form-field">
         <label for="songInput">Your song</label>
-        <input id="songInput" type="file" accept="audio/*">
-        <p class="field-help" id="songStatus" aria-live="polite">Choose an audio file from your device.</p>
+
+        <input
+          id="songInput"
+          type="file"
+          accept="audio/*">
+
+        <p
+          class="field-help"
+          id="songStatus"
+          aria-live="polite">
+          Choose an audio file from your device.
+        </p>
       </div>
 
+      <!-- PERSONAL MESSAGE -->
       <div class="form-field">
         <label for="messageInput">Your message</label>
-        <textarea id="messageInput" rows="3" maxlength="220">Somewhere in this endless universe, you are my brightest light.</textarea>
+
+        <textarea
+          id="messageInput"
+          rows="3"
+          maxlength="220">Somewhere in this endless universe, you are my brightest light.</textarea>
       </div>
 
+      <!-- FLOATING PHRASES -->
       <div class="form-field form-field--phrases">
-        <label for="floatingWordsInput">Floating words / phrases</label>
-        <textarea id="floatingWordsInput" rows="4" maxlength="520" placeholder="You are my brightest light&#10;Made of stardust&#10;One of a kind&#10;My favourite universe"></textarea>
-        <p class="field-help">Add one short phrase per line. They float during the opening and return around the final reveal.</p>
+        <label for="floatingWordsInput">
+          Floating words / phrases
+        </label>
+
+        <textarea
+          id="floatingWordsInput"
+          rows="4"
+          maxlength="520"
+          placeholder="You are my brightest light
+Made of stardust
+One of a kind
+My favourite universe"></textarea>
+
+        <p class="field-help">
+          Add one short phrase per line. They float during the opening and return around the final reveal.
+        </p>
       </div>
 
-      <button class="primary-button" id="startButton" type="button" disabled>
+      <!-- LOCAL PREVIEW -->
+      <button
+        class="primary-button"
+        id="startButton"
+        type="button"
+        disabled>
+
         <span class="button-star" aria-hidden="true">✦</span>
         <span>Enter the universe</span>
       </button>
-      <p class="privacy-note">Your song stays on your device. It is not uploaded anywhere.</p>
+
+      <!-- BOT VERIFICATION -->
+      <div class="form-field">
+        <label>Security verification</label>
+
+        <div
+          class="cf-turnstile"
+          data-sitekey="0x4AAAAAAGbaAkpQNneieFpC"
+          data-action="create_gift"
+          data-theme="dark">
+        </div>
+      </div>
+
+      <!-- CREATE SHAREABLE GIFT -->
+      <button
+        class="primary-button"
+        id="createGiftButton"
+        type="button"
+        disabled>
+
+        <span>Create Shareable Gift</span>
+      </button>
+
+      <!-- GENERATED SHARE LINK -->
+      <div
+        id="shareResult"
+        class="share-result"
+        hidden>
+
+        <p>Your gift link is ready!</p>
+
+        <input
+          id="shareUrl"
+          type="url"
+          readonly
+          aria-label="Your shareable gift URL">
+
+        <button
+          id="copyGiftLinkButton"
+          type="button">
+          Copy Gift Link
+        </button>
+      </div>
+
+      <p class="privacy-note">
+        Your song is uploaded to private cloud storage when you create a shareable gift.
+      </p>
+
     </section>
 
-    <section class="message-layer" id="messageLayer" aria-live="polite" aria-atomic="true">
-      <p class="message-kicker">A little truth from my universe</p>
-      <p class="final-message" id="finalMessage"></p>
+
+    <!-- RECIPIENT PANEL -->
+    <section
+      class="intro-panel"
+      id="recipientPanel"
+      aria-labelledby="recipientTitle"
+      hidden>
+
+      <p class="eyebrow">
+        Someone made a little universe for you
+      </p>
+
+      <h1 id="recipientTitle">
+        Your universe awaits<span class="title-dot">.</span>
+      </h1>
+
+      <p class="intro-copy">
+        A little journey, created especially for you.
+      </p>
+
+      <button
+        class="primary-button"
+        id="recipientStartButton"
+        type="button"
+        disabled>
+
+        Enter your universe ✨
+      </button>
+
     </section>
 
-    <button class="replay-control" id="replayButton" type="button" aria-label="Replay the journey">
+
+    <!-- FINAL MESSAGE -->
+    <section
+      class="message-layer"
+      id="messageLayer"
+      aria-live="polite"
+      aria-atomic="true">
+
+      <p class="message-kicker">
+        A little truth from my universe
+      </p>
+
+      <p
+        class="final-message"
+        id="finalMessage">
+      </p>
+
+    </section>
+
+
+    <!-- REPLAY -->
+    <button
+      class="replay-control"
+      id="replayButton"
+      type="button"
+      aria-label="Replay the journey">
+
       <span class="replay-orbit" aria-hidden="true"></span>
       <span class="replay-star" aria-hidden="true">✦</span>
       <span class="replay-label">Travel once more</span>
+
     </button>
 
-    <p class="status-toast" id="statusToast" role="status" aria-live="polite"></p>
+
+    <!-- STATUS -->
+    <p
+      class="status-toast"
+      id="statusToast"
+      role="status"
+      aria-live="polite">
+    </p>
+
   </main>
 
-  <audio id="backgroundMusic" preload="metadata"></audio>
-  <script type="module" src="js/main.js"></script>
+
+  <!-- BACKGROUND MUSIC -->
+  <audio
+    id="backgroundMusic"
+    preload="metadata">
+  </audio>
+
+
+  <!-- MAIN APPLICATION -->
+  <script
+    type="module"
+    src="js/main.js">
+  </script>
+
 </body>
 </html>

@@ -1,0 +1,37 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "celestial-gift-api",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+
+  "r2_buckets": [
+    {
+      "binding": "AUDIO_BUCKET",
+      "bucket_name": "celestial-gift-audio"
+    }
+  ],
+
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "celestial-gift-db",
+      "database_id": "5562bbaa-e793-40fa-9ea6-2d805763f33f"
+    }
+  ],
+
+    "ratelimits": [
+    {
+      "name": "CREATE_GIFT_LIMITER",
+      "namespace_id": "913726451",
+      "simple": {
+        "limit": 5,
+        "period": 60
+      }
+    }
+  ],
+
+  "triggers": {
+    "crons": ["0 3 * * *"]
+  }
+}

@@ -1,13 +1,8 @@
-// Handles only the visitor's locally selected music file.
+// js/audio.js
+// Handles local preview and remotely hosted gift music.
+
 export function createAudioController(audioElement) {
   let objectUrl = null;
-
-  function load(file) {
-    releaseUrl();
-    objectUrl = URL.createObjectURL(file);
-    audioElement.src = objectUrl;
-    audioElement.load();
-  }
 
   function releaseUrl() {
     if (objectUrl) {
@@ -16,9 +11,27 @@ export function createAudioController(audioElement) {
     }
   }
 
+  // Load music from the creator's computer.
+  function load(file) {
+    releaseUrl();
+
+    objectUrl = URL.createObjectURL(file);
+    audioElement.src = objectUrl;
+    audioElement.load();
+  }
+
+  // Load music from Cloudflare for gift recipients.
+  function loadUrl(url) {
+    releaseUrl();
+
+    audioElement.src = url;
+    audioElement.load();
+  }
+
   async function playFromStart() {
     audioElement.pause();
     audioElement.currentTime = 0;
+
     await audioElement.play();
   }
 
@@ -26,15 +39,25 @@ export function createAudioController(audioElement) {
     audioElement.pause();
     audioElement.removeAttribute("src");
     audioElement.load();
+
     releaseUrl();
   }
 
   return {
     load,
+    loadUrl,
     playFromStart,
+
     pause: () => audioElement.pause(),
-    get currentTime() { return audioElement.currentTime || 0; },
-    get duration() { return audioElement.duration; },
+
+    get currentTime() {
+      return audioElement.currentTime || 0;
+    },
+
+    get duration() {
+      return audioElement.duration;
+    },
+
     dispose
   };
 }
