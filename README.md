@@ -2,6 +2,8 @@
 
 A lightweight, code-generated digital gift experience. It uses Canvas 2D and native browser audio. There are no external libraries, stock backgrounds, image assets, APIs or build steps.
 
+websites link :- https://tnbt01.github.io/celestial-gift-studio/
+
 ## Run locally
 
 ### VS Code Live Server
